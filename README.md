@@ -3,7 +3,7 @@
 Give a [LangChain](https://docs.langchain.com/oss/javascript/langchain/overview) agent a WhatsApp number. It sends your approved templates and answers customers over the official WhatsApp Business API, through [ArabyBot](https://arabybot.com/?lang=en), a Meta Business Partner. You decide in code who it may write to.
 
 ```bash
-npm install github:arabybot/langchain-whatsapp @langchain/core
+npm install @arabybot/langchain @langchain/core
 ```
 
 ```js
