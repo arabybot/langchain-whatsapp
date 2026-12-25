@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "40 6 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: 20, core: 1.0.0 }
+          - { node: 22, core: 1 }
+          - { node: 24, core: 1 }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund @langchain/core@${{ matrix.core }}
+      - run: npm test
+        env:
+          LIVE: "1"
+      - run: npm run types

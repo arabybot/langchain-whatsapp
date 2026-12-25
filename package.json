@@ -1,0 +1,25 @@
+{
+  "name": "@arabybot/langchain",
+  "version": "1.0.0",
+  "description": "WhatsApp tools for LangChain agents: send approved templates and replies over the official WhatsApp Business API, to the people you allow",
+  "keywords": ["langchain", "langchain-tools", "ai-agents", "whatsapp", "whatsapp-business-api", "whatsapp-templates", "messaging", "arabic", "arabybot"],
+  "homepage": "https://arabybot.com/integrations/langchain?lang=en",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/langchain-whatsapp.git" },
+  "bugs": "https://github.com/arabybot/langchain-whatsapp/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/toolkit.test.js",
+    "types": "tsc -p test"
+  },
+  "dependencies": { "@arabybot/sdk": "^1.0.1" },
+  "peerDependencies": { "@langchain/core": "^1.0.0" },
+  "devDependencies": { "@langchain/core": "^1.0.0", "@types/node": "^24.0.0", "typescript": "^5.0.0" }
+}
